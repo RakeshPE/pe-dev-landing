@@ -1,0 +1,2558 @@
+<!-- wp:html -->
+<style>
+/* PushEngage Landing Page Styles */
+/* Scope all styles to .pe-landing to avoid conflicts with WP theme */
+
+/* WP layout overrides */
+.pe-landing { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+.entry-header, .page-header { display: none !important; }
+.site-content .entry-content { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+
+/* ============================================
+   PUSHENGAGE LANDING PAGE — STYLES
+   Design tokens matched from pushengage-theme
+   ============================================ */
+
+/* ---------- CSS CUSTOM PROPERTIES ---------- */
+:root {
+  /* Brand Colors */
+  --color-primary: #3b43ff;
+  --color-primary-rgb: 59, 67, 255;
+  --color-primary-darker: #2a32d9;
+  --color-primary-lighter: #5158ff;
+  --color-primary-10: #e6eefc;
+  --color-primary-5: #f2f7fd;
+  --color-secondary: #ffd37d;
+  --color-secondary-darker: #d4790d;
+
+  /* Neutrals */
+  --color-dark: #191a35;
+  --color-dark-rgb: 25, 26, 53;
+  --color-dark-80: #303149;
+  --color-dark-60: #47485d;
+  --color-dark-50: #5e5f72;
+  --color-dark-40: #8c8f9a;
+  --color-dark-20: #babac2;
+  --color-dark-15: #e2e2e5;
+  --color-dark-10: #f4f4f5;
+  --color-dark-5: #fafafb;
+
+  /* Status */
+  --color-red: #df2a4a;
+  --color-green: #0f8a56;
+  --color-green-light: #32a27a;
+  --color-orange: #f18200;
+  --color-success-bg: #ebf9f3;
+  --color-pricing-green: #22c55e;
+
+  /* Typography */
+  --font-family: "Myriad Pro", "myriad-pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-weight: 400;
+  --font-weight-bold: 600;
+  --font-weight-light: 300;
+  --line-height: 1.5;
+  --heading-line-height: 1.15;
+
+  /* Spacing (from pushengage-theme _a.vars.scss) */
+  --base-space: 1.5rem;
+  --base-half: 0.75rem;
+  --gutter-sm: 2.5rem;
+  --gutter: 3rem;
+  --gutter-lg: 4rem;
+  --gutter-xl: 5rem;
+  --gutter-xxl: 7rem;
+
+  /* Layout */
+  --content-wide: 1140px;
+  --content-width: 950px;
+  --reading-width: 760px;
+
+  /* Shadows (from pushengage-theme) */
+  --shadow: 0 5px 10px rgba(59, 67, 255, 0.06);
+  --shadow-deep: 0 10px 30px rgba(25, 26, 53, 0.1);
+  --shadow-card: 0 1px 3px rgba(25, 26, 53, 0.08), 0 4px 12px rgba(25, 26, 53, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(25, 26, 53, 0.12), 0 12px 32px rgba(25, 26, 53, 0.08);
+
+  /* Borders */
+  --border-radius: 6px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --border-radius-full: 100px;
+
+  /* Transitions (Material Design easing from theme) */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --timing: 0.2s;
+  --timing-slow: 0.4s;
+
+  /* Header */
+  --header-height: 72px;
+}
+
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: clamp(1rem, calc(0.75rem + 0.5vw), 1.125rem);
+  font-weight: var(--font-weight);
+  line-height: var(--line-height);
+  color: var(--color-dark);
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--color-primary); text-decoration: none; transition: color var(--timing) var(--ease); }
+a:hover { color: var(--color-primary-darker); }
+
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ---------- CONTAINER ---------- */
+.container {
+  width: 100%;
+  max-width: var(--content-wide);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.container-narrow {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ---------- TYPOGRAPHY ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-bold);
+  line-height: var(--heading-line-height);
+  color: var(--color-dark);
+}
+
+h1 { font-size: clamp(2rem, calc(1.5rem + 2vw), 3.25rem); }
+h2 { font-size: clamp(1.5rem, calc(1.25rem + 1.2vw), 2.25rem); }
+h3 { font-size: clamp(1.2rem, calc(1rem + 0.5vw), 1.5rem); }
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-bold);
+  font-size: 0.9375rem;
+  line-height: 1;
+  padding: 0.875em 1.625em;
+  border-radius: var(--border-radius);
+  border: 2px solid transparent;
+  text-decoration: none;
+  transition: all var(--timing) var(--ease);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+.btn-primary:hover {
+  background: var(--color-primary-darker);
+  border-color: var(--color-primary-darker);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(var(--color-primary-rgb), 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.btn-outline:hover {
+  background: var(--color-primary);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-dark-60);
+  border-color: transparent;
+  padding-left: 0.5em;
+}
+.btn-ghost:hover {
+  color: var(--color-primary);
+}
+
+.btn-white {
+  background: #fff;
+  color: var(--color-primary);
+  border-color: #fff;
+}
+.btn-white:hover {
+  background: var(--color-dark-5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.btn-sm { font-size: 0.8125rem; padding: 0.625em 1.125em; }
+.btn-lg { font-size: 1.0625rem; padding: 1em 2.25em; }
+.btn-block { width: 100%; text-align: center; }
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.logo svg { display: block; }
+
+/* Mobile menu button */
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  position: relative;
+  padding: calc(var(--header-height) + var(--gutter-xl)) 0 var(--gutter-xl);
+  overflow: hidden;
+}
+
+/* FIX: Better grid ratio — give left column more room so title wraps to ~3 lines */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--gutter-lg);
+  align-items: center;
+}
+
+/* FIX: Larger, more prominent badge */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.125rem 0.5rem 0.75rem;
+  background: var(--color-primary-5);
+  border: 1px solid var(--color-primary-10);
+  border-radius: var(--border-radius-full);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  margin-bottom: 1.75rem;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-green);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(15, 138, 86, 0.4); }
+  50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(15, 138, 86, 0); }
+}
+
+.hero-title {
+  font-size: clamp(2rem, calc(1.25rem + 3.2vw), 3.5rem);
+  line-height: 1.08;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary), #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.0625rem, calc(0.9rem + 0.3vw), 1.1875rem);
+  color: var(--color-dark-50);
+  line-height: 1.65;
+  margin-bottom: 2rem;
+  max-width: 520px;
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+/* Trust row */
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.trust-avatars {
+  display: flex;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark-60);
+  border: 2.5px solid #fff;
+  margin-left: -8px;
+}
+
+.avatar:first-child { margin-left: 0; }
+
+.trust-stars {
+  color: var(--color-secondary-darker);
+  font-size: 0.9375rem;
+  letter-spacing: 2px;
+}
+
+.trust-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.trust-text span {
+  font-size: 0.8125rem;
+  color: var(--color-dark-40);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Hero visual / dashboard mockup */
+.hero-visual {
+  position: relative;
+}
+
+.hero-dashboard {
+  background: #fff;
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-deep), 0 0 0 1px rgba(var(--color-dark-rgb), 0.05);
+  overflow: visible;
+  position: relative;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  background: var(--color-dark-5);
+  border-bottom: 1px solid var(--color-dark-15);
+  border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+}
+
+.dashboard-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dashboard-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dashboard-dots span:nth-child(1) { background: #ff5f57; }
+.dashboard-dots span:nth-child(2) { background: #ffbd2e; }
+.dashboard-dots span:nth-child(3) { background: #28ca41; }
+
+.dashboard-title {
+  font-size: 0.75rem;
+  color: var(--color-dark-40);
+  font-weight: var(--font-weight-bold);
+}
+
+.dashboard-body {
+  padding: 1.5rem;
+  position: relative;
+  min-height: 300px;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.stat-card {
+  background: var(--color-dark-5);
+  border-radius: var(--border-radius);
+  padding: 0.875rem;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.625rem;
+  color: var(--color-dark-40);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark);
+}
+
+.stat-change {
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.stat-change.positive { color: var(--color-green); }
+
+.dashboard-chart {
+  margin-top: 0.5rem;
+}
+
+.chart-svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Floating notification cards — FIX: prevent clipping, tighten positioning */
+.floating-notification {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  background: #fff;
+  border-radius: var(--border-radius-lg);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 4px 20px rgba(var(--color-dark-rgb), 0.12), 0 0 0 1px rgba(var(--color-dark-rgb), 0.04);
+  animation: float-notif 6s ease-in-out infinite;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.notif-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.notif-content strong {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-dark);
+}
+
+.notif-content span {
+  font-size: 0.6875rem;
+  color: var(--color-dark-40);
+}
+
+/* FIX: Tighter positioning so notifications don't clip outside dashboard */
+.notif-1 { top: 30%; right: -16px; animation-delay: 0s; }
+.notif-2 { bottom: 22%; left: -12px; animation-delay: 2s; }
+.notif-3 { bottom: 2%; right: 8%; animation-delay: 4s; }
+
+@keyframes float-notif {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Hero background gradient */
+.hero-bg-gradient {
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 60%;
+  height: 120%;
+  background: radial-gradient(ellipse, rgba(var(--color-primary-rgb), 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ============================================
+   SOCIAL PROOF BAR
+   ============================================ */
+.social-proof {
+  padding: var(--gutter-lg) 0;
+  background: var(--color-dark-5);
+  border-top: 1px solid var(--color-dark-15);
+  border-bottom: 1px solid var(--color-dark-15);
+}
+
+.social-proof-label {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-dark-40);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 1.5rem;
+}
+
+/* Logo ticker */
+.logo-ticker {
+  overflow: hidden;
+  margin-bottom: var(--gutter);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.logo-track {
+  display: flex;
+  gap: 3.5rem;
+  animation: scroll-logos 30s linear infinite;
+  width: max-content;
+}
+
+.logo-item {
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark-20);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+@keyframes scroll-logos {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Stats row — FIX: better vertical alignment, suffix inline with value */
+.proof-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.proof-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.proof-stat-value {
+  display: inline;
+  font-size: clamp(2rem, calc(1.5rem + 1.5vw), 2.75rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+/* FIX: suffix same size as value for cleaner look */
+.proof-stat-suffix {
+  display: inline;
+  font-size: clamp(1.5rem, calc(1rem + 1vw), 2rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.proof-stat-label {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--color-dark-50);
+  margin-top: 0.5rem;
+  font-weight: var(--font-weight);
+}
+
+/* ============================================
+   SECTION HEADER (shared)
+   ============================================ */
+.section-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto var(--gutter-lg);
+}
+
+.section-tag {
+  display: inline-block;
+  padding: 0.3rem 0.875rem;
+  background: var(--color-primary-5);
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--border-radius-full);
+  border: 1px solid var(--color-primary-10);
+  margin-bottom: 1.25rem;
+}
+
+.section-title {
+  margin-bottom: 0.875rem;
+}
+
+.section-subtitle {
+  color: var(--color-dark-50);
+  font-size: clamp(1rem, calc(0.9rem + 0.2vw), 1.0625rem);
+  line-height: 1.65;
+}
+
+/* ============================================
+   FEATURES SECTION
+   ============================================ */
+.features {
+  padding: var(--gutter-xxl) 0;
+}
+
+/* FIX: align-items: stretch forces equal card heights per row */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+/* FIX: flexbox column layout so description fills space, equal card heights */
+.feature-card {
+  padding: 1.75rem;
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-dark-15);
+  background: #fff;
+  transition: all var(--timing-slow) var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-card:hover {
+  border-color: var(--color-primary-10);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  flex-shrink: 0;
+}
+
+.feature-title {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.feature-desc {
+  font-size: 0.875rem;
+  color: var(--color-dark-50);
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+/* ============================================
+   HOW IT WORKS
+   ============================================ */
+.how-it-works {
+  padding: var(--gutter-xxl) 0;
+  background: var(--color-dark-5);
+}
+
+/* FIX: Use CSS grid instead of flex — equal columns, proper alignment */
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+/* FIX: All step cards use flex column with equal height mockups */
+.step-card {
+  text-align: center;
+  padding: 0 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-card h3 {
+  margin-bottom: 0.75rem;
+}
+
+.step-card > p {
+  flex-grow: 1;
+}
+
+.step-connector {
+  display: flex;
+  align-items: center;
+  padding-top: 140px;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: var(--font-weight-bold);
+  font-size: 1.125rem;
+  margin-bottom: 1.25rem;
+}
+
+.step-visual {
+  margin-bottom: 1.5rem;
+}
+
+/* FIX: Force all mockups to same height */
+.step-mockup {
+  background: #fff;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Opt-in mockup */
+.mockup-browser {
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.mockup-bar {
+  display: flex;
+  gap: 5px;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-dark-10);
+}
+
+.mockup-bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.mockup-bar span:nth-child(1) { background: #ff5f57; }
+.mockup-bar span:nth-child(2) { background: #ffbd2e; }
+.mockup-bar span:nth-child(3) { background: #28ca41; }
+
+.mockup-content {
+  padding: 1.25rem;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.opt-in-mockup {
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.opt-in-icon { font-size: 1.75rem; margin-bottom: 0.5rem; }
+
+.opt-in-text {
+  font-size: 0.8125rem;
+  color: var(--color-dark-50);
+  margin-bottom: 0.75rem;
+}
+
+.opt-in-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.opt-btn-block, .opt-btn-allow {
+  padding: 0.375rem 1rem;
+  border-radius: var(--border-radius);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.opt-btn-block {
+  background: var(--color-dark-10);
+  color: var(--color-dark-50);
+}
+
+.opt-btn-allow {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Segment mockup — FIX: flex: 1 to fill mockup height */
+.segment-mockup {
+  padding: 0.75rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.segment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 0.5rem;
+  border-bottom: 1px solid var(--color-dark-10);
+}
+
+.segment-row:last-child { border-bottom: none; }
+
+.segment-badge {
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-bold);
+  padding: 0.2rem 0.625rem;
+  border-radius: var(--border-radius-full);
+}
+
+.segment-badge.blue { background: var(--color-primary-10); color: var(--color-primary); }
+.segment-badge.gold { background: #fff5e0; color: var(--color-orange); }
+.segment-badge.green { background: var(--color-success-bg); color: var(--color-green); }
+.segment-badge.red { background: #fceef1; color: var(--color-red); }
+
+.segment-count {
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark);
+}
+
+/* Revenue mockup — FIX: flex: 1 to fill mockup height */
+.revenue-mockup {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.revenue-header {
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark-40);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.revenue-row {
+  display: grid;
+  grid-template-columns: 55px 1fr 60px;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.revenue-label {
+  font-size: 0.6875rem;
+  color: var(--color-dark-50);
+}
+
+.revenue-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-primary-10);
+  position: relative;
+  overflow: hidden;
+}
+
+.revenue-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  border-radius: 3px;
+  background: var(--color-primary);
+  transform-origin: left;
+}
+
+.revenue-bar.bar-blue::after { background: var(--color-primary); }
+.revenue-bar.bar-gold::after { background: var(--color-secondary-darker); }
+.revenue-bar.bar-green::after { background: var(--color-green); }
+
+.revenue-val {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark);
+  text-align: right;
+}
+
+.step-title {
+  font-size: 1.0625rem;
+  margin-bottom: 0.375rem;
+}
+
+.step-desc {
+  font-size: 0.875rem;
+  color: var(--color-dark-50);
+  line-height: 1.6;
+  padding: 0 0.25rem;
+}
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+.testimonials {
+  padding: var(--gutter-xxl) 0;
+}
+
+/* FIX: equal-width grid for testimonials — 3 equal columns */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-bottom: var(--gutter);
+}
+
+/* FIX: flex layout to pin author to bottom */
+.testimonial-card {
+  background: #fff;
+  border: 1px solid var(--color-dark-15);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  transition: all var(--timing-slow) var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.testimonial-featured {
+  border-color: var(--color-primary);
+  background: linear-gradient(160deg, rgba(var(--color-primary-rgb), 0.03), #fff 60%);
+  box-shadow: 0 0 0 1px var(--color-primary), var(--shadow);
+}
+
+.testimonial-metric {
+  margin-bottom: 1rem;
+}
+
+.metric-value {
+  display: block;
+  font-size: clamp(2rem, calc(1.5rem + 1vw), 2.5rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--color-dark-40);
+  font-weight: var(--font-weight-bold);
+}
+
+.testimonial-quote {
+  font-size: 0.9375rem;
+  color: var(--color-dark-60);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+  font-style: normal;
+  flex-grow: 1;
+}
+
+/* FIX: pin author to bottom of card */
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-dark-10);
+}
+
+.author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  font-size: 0.8125rem;
+  color: var(--color-dark-60);
+  flex-shrink: 0;
+}
+
+.author-info strong {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-dark);
+}
+
+.author-info span {
+  font-size: 0.75rem;
+  color: var(--color-dark-40);
+}
+
+/* Results bar */
+.results-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  padding: 1.75rem 2rem;
+  background: var(--color-primary-5);
+  border: 1px solid var(--color-primary-10);
+  border-radius: var(--border-radius-lg);
+}
+
+.result-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.result-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.result-item strong {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-dark);
+}
+
+.result-item span {
+  font-size: 0.75rem;
+  color: var(--color-dark-50);
+}
+
+/* ============================================
+   PRICING SECTION
+   ============================================ */
+.pricing {
+  padding: var(--gutter-xxl) 0;
+  background: var(--color-dark-5);
+}
+
+/* Billing toggle */
+.billing-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: var(--gutter-lg);
+}
+
+.toggle-label {
+  font-size: 0.9375rem;
+  color: var(--color-dark-20);
+  font-weight: var(--font-weight-bold);
+  transition: color var(--timing) var(--ease);
+}
+
+/* FIX: stronger active state contrast */
+.toggle-label.active {
+  color: var(--color-dark);
+}
+
+.save-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  background: var(--color-success-bg);
+  color: var(--color-green);
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--border-radius-full);
+  margin-left: 0.375rem;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--color-dark-20);
+  border-radius: 26px;
+  transition: background var(--timing) var(--ease);
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--timing) var(--ease);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--color-primary);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+}
+
+/* Pricing grid — FIX: align-items: stretch for equal card heights */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+  margin-bottom: 2rem;
+}
+
+/* FIX: flex layout to pin CTA button to bottom */
+.pricing-card {
+  background: #fff;
+  border: 1px solid var(--color-dark-15);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem 1.5rem;
+  position: relative;
+  transition: all var(--timing-slow) var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+.pricing-featured {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary), var(--shadow-deep);
+}
+
+.pricing-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.25rem 1rem;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--border-radius-full);
+  white-space: nowrap;
+}
+
+.pricing-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-dark-10);
+}
+
+.plan-name {
+  font-size: 1.0625rem;
+  margin-bottom: 0.375rem;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.price-amount {
+  font-size: 2.25rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark);
+  line-height: 1;
+}
+
+.price-period {
+  font-size: 0.875rem;
+  color: var(--color-dark-40);
+}
+
+.plan-desc {
+  font-size: 0.8125rem;
+  color: var(--color-dark-50);
+  line-height: 1.5;
+  min-height: 2.5em;
+}
+
+/* FIX: feature list grows to fill space, pushing button down */
+.plan-features {
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.plan-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0;
+  font-size: 0.8125rem;
+  color: var(--color-dark-60);
+}
+
+.plan-features li svg {
+  flex-shrink: 0;
+}
+
+/* FIX: CTA button always at bottom */
+.pricing-card > .btn {
+  margin-top: auto;
+}
+
+/* Enterprise bar */
+.enterprise-bar {
+  background: #fff;
+  border: 1px solid var(--color-dark-15);
+  border-radius: var(--border-radius-lg);
+  padding: 1.75rem 2.5rem;
+}
+
+.enterprise-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.enterprise-title {
+  font-size: 1.125rem;
+  margin-bottom: 0.25rem;
+}
+
+.enterprise-desc {
+  font-size: 0.875rem;
+  color: var(--color-dark-50);
+  max-width: 600px;
+}
+
+/* ============================================
+   INTEGRATIONS — FIX: tighter cards, wider grid
+   ============================================ */
+.integrations {
+  padding: var(--gutter-xxl) 0;
+}
+
+.integrations-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* FIX: reduced padding for more compact cards */
+.integration-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1.25rem 1rem;
+  background: #fff;
+  border: 1px solid var(--color-dark-15);
+  border-radius: var(--border-radius-lg);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark-60);
+  transition: all var(--timing-slow) var(--ease);
+}
+
+.integration-card:hover {
+  border-color: var(--color-primary-10);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+.integrations-more {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-dark-40);
+  font-style: italic;
+}
+
+/* ============================================
+   FAQ
+   ============================================ */
+.faq {
+  padding: var(--gutter-xxl) 0;
+  background: var(--color-dark-5);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-dark-15);
+}
+
+.faq-item:first-child {
+  border-top: 1px solid var(--color-dark-15);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark);
+  text-align: left;
+  transition: color var(--timing) var(--ease);
+}
+
+.faq-question:hover { color: var(--color-primary); }
+
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--color-dark-40);
+  transition: transform var(--timing) var(--ease);
+}
+
+.faq-item.active .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--timing-slow) var(--ease);
+}
+
+.faq-answer p {
+  padding-bottom: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--color-dark-50);
+  line-height: 1.65;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 300px;
+}
+
+/* ============================================
+   FINAL CTA
+   ============================================ */
+.final-cta {
+  padding: var(--gutter-xxl) 0;
+}
+
+.cta-card {
+  text-align: center;
+  padding: var(--gutter-xl) var(--gutter-lg);
+  background: linear-gradient(135deg, var(--color-primary), #5b21b6);
+  border-radius: var(--border-radius-xl);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -25%;
+  width: 150%;
+  height: 200%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.cta-title {
+  font-size: clamp(1.75rem, calc(1.25rem + 1.5vw), 2.5rem);
+  color: #fff;
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+
+.cta-subtitle {
+  font-size: 1.0625rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 520px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+  position: relative;
+}
+
+.cta-actions {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.cta-note {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.6);
+  position: relative;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease-enter), transform 0.6s var(--ease-enter);
+}
+
+[data-animate="fade-left"] {
+  transform: translateX(30px);
+}
+
+[data-animate].is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+/* Tablet landscape down (< 1099px) */
+@media (max-width: 1099px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--gutter);
+  }
+
+  .hero-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-cta-group {
+    justify-content: center;
+  }
+
+  .hero-trust {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .testimonials-grid .testimonial-card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+  }
+}
+
+/* Tablet down (< 670px) */
+@media (max-width: 670px) {
+  :root {
+    --base-half: 0.5rem;
+    --base-space: 1rem;
+    --gutter-sm: 2rem;
+    --gutter: 2.5rem;
+    --gutter-lg: 3rem;
+    --gutter-xl: 3.5rem;
+    --gutter-xxl: 4rem;
+  }
+
+  .container, .container-narrow {
+    padding: 0 1.25rem;
+  }
+
+  
+  
+
+  /* Mobile menu expanded */
+  
+
+  
+
+  
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .step-connector {
+    display: none;
+  }
+
+  .step-card {
+    max-width: 100%;
+  }
+
+  .step-mockup {
+    min-height: auto;
+  }
+
+  .proof-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1rem;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonials-grid .testimonial-card:first-child {
+    grid-column: auto;
+  }
+
+  .results-bar {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .integrations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .enterprise-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  
+
+  
+
+  
+}
+
+/* Small mobile (< 400px) */
+@media (max-width: 400px) {
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .billing-toggle {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .integrations-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+}
+
+</style>
+
+<div class="pe-landing">
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content" data-animate="fade-up">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Trusted by 75,000+ Businesses Worldwide
+          </div>
+          <h1 class="hero-title">
+            The Customer Engagement Platform That
+            <span class="text-gradient">Brings Users Back</span>
+          </h1>
+          <p class="hero-subtitle">
+            Send automated web push notifications, app push, and WhatsApp messages
+            that your users actually engage with. Recover abandoned carts, re-engage
+            visitors, and drive repeat conversions — on autopilot.
+          </p>
+          <div class="hero-cta-group" id="hero-cta">
+            <a href="#" class="btn btn-primary btn-lg">
+              Get Started Free
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="btn btn-ghost btn-lg">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 6l6 4-6 4V6z" fill="currentColor"/></svg>
+              Watch Demo
+            </a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-avatars">
+              <div class="avatar" style="background: #e8e9ff;">R</div>
+              <div class="avatar" style="background: #fff3d6;">S</div>
+              <div class="avatar" style="background: #ffe0e6;">A</div>
+              <div class="avatar" style="background: #d6f5e8;">M</div>
+              <div class="avatar" style="background: #e0e7ff;">K</div>
+            </div>
+            <div class="trust-text">
+              <div class="trust-stars">★★★★★</div>
+              <span>4.8/5 from 500+ reviews</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" data-animate="fade-left">
+          <div class="hero-dashboard">
+            <div class="dashboard-header">
+              <div class="dashboard-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="dashboard-title">PushEngage Dashboard</span>
+            </div>
+            <div class="dashboard-body">
+              <!-- Analytics chart mockup -->
+              <div class="dashboard-stats">
+                <div class="stat-card">
+                  <span class="stat-label">Subscribers</span>
+                  <span class="stat-value" data-count="125847">0</span>
+                  <span class="stat-change positive">+12.4%</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Click Rate</span>
+                  <span class="stat-value">18.2%</span>
+                  <span class="stat-change positive">+3.1%</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Revenue</span>
+                  <span class="stat-value">$24.5K</span>
+                  <span class="stat-change positive">+8.7%</span>
+                </div>
+              </div>
+              <div class="dashboard-chart">
+                <svg viewBox="0 0 400 120" class="chart-svg">
+                  <defs>
+                    <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b43ff" stop-opacity="0.2"/>
+                      <stop offset="100%" stop-color="#3b43ff" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,100 Q50,80 100,60 T200,40 T300,30 T400,10" fill="none" stroke="#3b43ff" stroke-width="2.5"/>
+                  <path d="M0,100 Q50,80 100,60 T200,40 T300,30 T400,10 V120 H0Z" fill="url(#chartGrad)"/>
+                </svg>
+              </div>
+              <!-- Floating notification cards -->
+              <div class="floating-notification notif-1">
+                <div class="notif-icon">🔔</div>
+                <div class="notif-content">
+                  <strong>Cart Reminder</strong>
+                  <span>You left items in your cart!</span>
+                </div>
+              </div>
+              <div class="floating-notification notif-2">
+                <div class="notif-icon">🔥</div>
+                <div class="notif-content">
+                  <strong>Flash Sale Live!</strong>
+                  <span>50% off — ends in 2 hours</span>
+                </div>
+              </div>
+              <div class="floating-notification notif-3">
+                <div class="notif-icon">📦</div>
+                <div class="notif-content">
+                  <strong>Price Drop Alert</strong>
+                  <span>Nike Air Max now $89.99</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bg-gradient"></div>
+  </section>
+
+  <!-- ============================================
+       SOCIAL PROOF BAR
+  ============================================= -->
+  <section class="social-proof" data-animate="fade-up">
+    <div class="container">
+      <p class="social-proof-label">Powering notifications for industry leaders worldwide</p>
+      <div class="logo-ticker">
+        <div class="logo-track">
+          <div class="logo-item"><span class="brand-logo">Suspended</span></div>
+          <div class="logo-item"><span class="brand-logo">Jeep</span></div>
+          <div class="logo-item"><span class="brand-logo">Starter Story</span></div>
+          <div class="logo-item"><span class="brand-logo">CafeMedia</span></div>
+          <div class="logo-item"><span class="brand-logo">Jetkingdom</span></div>
+          <div class="logo-item"><span class="brand-logo">IndiGo</span></div>
+          <div class="logo-item"><span class="brand-logo">WPBeginner</span></div>
+          <div class="logo-item"><span class="brand-logo">OptinMonster</span></div>
+          <!-- Duplicate for seamless loop -->
+          <div class="logo-item"><span class="brand-logo">Suspended</span></div>
+          <div class="logo-item"><span class="brand-logo">Jeep</span></div>
+          <div class="logo-item"><span class="brand-logo">Starter Story</span></div>
+          <div class="logo-item"><span class="brand-logo">CafeMedia</span></div>
+          <div class="logo-item"><span class="brand-logo">Jetkingdom</span></div>
+          <div class="logo-item"><span class="brand-logo">IndiGo</span></div>
+          <div class="logo-item"><span class="brand-logo">WPBeginner</span></div>
+          <div class="logo-item"><span class="brand-logo">OptinMonster</span></div>
+        </div>
+      </div>
+      <div class="proof-stats">
+        <div class="proof-stat" data-animate="fade-up" data-delay="0">
+          <span class="proof-stat-value" data-count="75000">0</span><span class="proof-stat-suffix">+</span>
+          <span class="proof-stat-label">Businesses Trust Us</span>
+        </div>
+        <div class="proof-stat" data-animate="fade-up" data-delay="100">
+          <span class="proof-stat-value" data-count="15">0</span><span class="proof-stat-suffix">B+</span>
+          <span class="proof-stat-label">Notifications / Month</span>
+        </div>
+        <div class="proof-stat" data-animate="fade-up" data-delay="200">
+          <span class="proof-stat-value" data-count="150">0</span><span class="proof-stat-suffix">+</span>
+          <span class="proof-stat-label">Countries Served</span>
+        </div>
+        <div class="proof-stat" data-animate="fade-up" data-delay="300">
+          <span class="proof-stat-value" data-count="400">0</span><span class="proof-stat-suffix">%</span>
+          <span class="proof-stat-label">Higher Open Rates vs Email</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FEATURES SECTION
+  ============================================= -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-tag">Features</span>
+        <h2 class="section-title">Everything You Need to Engage, Convert, and Retain</h2>
+        <p class="section-subtitle">From one-click opt-ins to AI-powered automation — PushEngage gives you the complete toolkit to turn visitors into loyal customers.</p>
+      </div>
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card" data-animate="fade-up" data-delay="0">
+          <div class="feature-icon" style="background: #eef0ff;">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 3v4M14 21v4M5.1 5.1l2.83 2.83M20.07 20.07l2.83 2.83M3 14h4M21 14h4M5.1 22.9l2.83-2.83M20.07 7.93l2.83-2.83" stroke="#3b43ff" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="14" r="4" stroke="#3b43ff" stroke-width="2"/></svg>
+          </div>
+          <h3 class="feature-title">Smart Triggered Campaigns</h3>
+          <p class="feature-desc">Automatically send cart abandonment, browse abandonment, price drop, and inventory alerts based on real-time user behavior.</p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="feature-card" data-animate="fade-up" data-delay="50">
+          <div class="feature-icon" style="background: #fff5e0;">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="6" width="22" height="16" rx="2" stroke="#f18200" stroke-width="2"/><path d="M3 10h22M9 18h4" stroke="#f18200" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="feature-title">Dynamic Segmentation</h3>
+          <p class="feature-desc">Target subscribers by behavior, location, device, pages viewed, and custom attributes for hyper-personalized messaging.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="feature-card" data-animate="fade-up" data-delay="100">
+          <div class="feature-icon" style="background: #e8f9f1;">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 14l7 7L24 7" stroke="#0f8a56" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-title">Drip Autoresponders</h3>
+          <p class="feature-desc">Welcome new subscribers with automated drip sequences that nurture engagement from day one and drive repeat visits.</p>
+        </div>
+        <!-- Feature 4 -->
+        <div class="feature-card" data-animate="fade-up" data-delay="150">
+          <div class="feature-icon" style="background: #fceef1;">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 3C8.48 3 4 7.48 4 13s4.48 10 10 10 10-4.48 10-10S19.52 3 14 3z" stroke="#df2a4a" stroke-width="2"/><path d="M14 9v4l3 3" stroke="#df2a4a" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="feature-title">A/B Testing</h3>
+          <p class="feature-desc">Test headlines, images, CTAs, and send times across variants. Let data decide which notifications perform best.</p>
+        </div>
+        <!-- Feature 5 -->
+        <div class="feature-card" data-animate="fade-up" data-delay="200">
+          <div class="feature-icon" style="background: #eef0ff;">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4l3 6h7l-5.5 4.5L20.5 22 14 17.5 7.5 22l2-7.5L4 10h7l3-6z" stroke="#3b43ff" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-title">AI-Powered Copy</h3>
+          <p class="feature-desc">Generate high-converting notification copy instantly with our AI text generator. Optimize messaging at scale without the guesswork.</p>
+        </div>
+        <!-- Feature 6 -->
+        <div class="feature-card" data-animate="fade-up" data-delay="250">
+          <div class="feature-icon" style="background: #fff5e0;">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="4" width="8" height="8" rx="1" stroke="#f18200" stroke-width="2"/><rect x="16" y="4" width="8" height="8" rx="1" stroke="#f18200" stroke-width="2"/><rect x="4" y="16" width="8" height="8" rx="1" stroke="#f18200" stroke-width="2"/><rect x="16" y="16" width="8" height="8" rx="1" stroke="#f18200" stroke-width="2"/></svg>
+          </div>
+          <h3 class="feature-title">Multi-Channel Messaging</h3>
+          <p class="feature-desc">Reach users across web push, mobile app push, WhatsApp, and chat widgets — all from one unified platform.</p>
+        </div>
+        <!-- Feature 7 -->
+        <div class="feature-card" data-animate="fade-up" data-delay="300">
+          <div class="feature-icon" style="background: #e8f9f1;">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 20l6-6 4 4 10-10" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 8h6v6" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-title">Advanced Analytics</h3>
+          <p class="feature-desc">Track subscriber growth, click rates, goal conversions, and revenue attribution with real-time dashboards and reports.</p>
+        </div>
+        <!-- Feature 8 -->
+        <div class="feature-card" data-animate="fade-up" data-delay="350">
+          <div class="feature-icon" style="background: #fceef1;">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4v20M4 14h20" stroke="#df2a4a" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="14" r="10" stroke="#df2a4a" stroke-width="2"/></svg>
+          </div>
+          <h3 class="feature-title">Geo-Targeting & Timezone</h3>
+          <p class="feature-desc">Send notifications based on subscriber location and deliver at the optimal local time for maximum engagement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       HOW IT WORKS
+  ============================================= -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-tag">How It Works</span>
+        <h2 class="section-title">Up and Running in 3 Simple Steps</h2>
+        <p class="section-subtitle">No coding required. Get your first push notification campaign live in under 10 minutes.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card" data-animate="fade-up" data-delay="0">
+          <div class="step-number">1</div>
+          <div class="step-visual">
+            <div class="step-mockup">
+              <div class="mockup-browser">
+                <div class="mockup-bar"><span></span><span></span><span></span></div>
+                <div class="mockup-content">
+                  <div class="opt-in-mockup">
+                    <div class="opt-in-icon">🔔</div>
+                    <p class="opt-in-text">example.com wants to send you notifications</p>
+                    <div class="opt-in-buttons">
+                      <span class="opt-btn-block">Block</span>
+                      <span class="opt-btn-allow">Allow</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3 class="step-title">Install & Customize</h3>
+          <p class="step-desc">Add PushEngage to your site with one snippet or our WordPress plugin. Customize your opt-in prompts to match your brand.</p>
+        </div>
+        <div class="step-connector" data-animate="fade-up">
+          <svg width="60" height="24" viewBox="0 0 60 24"><path d="M0 12h50m0 0l-6-6m6 6l-6 6" stroke="#3b43ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/></svg>
+        </div>
+        <div class="step-card" data-animate="fade-up" data-delay="150">
+          <div class="step-number">2</div>
+          <div class="step-visual">
+            <div class="step-mockup">
+              <div class="segment-mockup">
+                <div class="segment-row"><span class="segment-badge blue">Ecommerce Visitors</span><span class="segment-count">24,892</span></div>
+                <div class="segment-row"><span class="segment-badge gold">Cart Abandoners</span><span class="segment-count">3,145</span></div>
+                <div class="segment-row"><span class="segment-badge green">Blog Readers</span><span class="segment-count">18,726</span></div>
+                <div class="segment-row"><span class="segment-badge red">Inactive 7d</span><span class="segment-count">5,210</span></div>
+              </div>
+            </div>
+          </div>
+          <h3 class="step-title">Segment & Target</h3>
+          <p class="step-desc">Automatically segment subscribers by behavior, interests, location, and device. Set up smart automation rules and triggered campaigns.</p>
+        </div>
+        <div class="step-connector" data-animate="fade-up">
+          <svg width="60" height="24" viewBox="0 0 60 24"><path d="M0 12h50m0 0l-6-6m6 6l-6 6" stroke="#3b43ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/></svg>
+        </div>
+        <div class="step-card" data-animate="fade-up" data-delay="300">
+          <div class="step-number">3</div>
+          <div class="step-visual">
+            <div class="step-mockup">
+              <div class="revenue-mockup">
+                <div class="revenue-header">Campaign Performance</div>
+                <div class="revenue-row">
+                  <span class="revenue-label">Sent</span>
+                  <div class="revenue-bar" style="width: 100%"></div>
+                  <span class="revenue-val">45,200</span>
+                </div>
+                <div class="revenue-row">
+                  <span class="revenue-label">Opened</span>
+                  <div class="revenue-bar bar-blue" style="width: 72%"></div>
+                  <span class="revenue-val">32,544</span>
+                </div>
+                <div class="revenue-row">
+                  <span class="revenue-label">Clicked</span>
+                  <div class="revenue-bar bar-gold" style="width: 38%"></div>
+                  <span class="revenue-val">17,176</span>
+                </div>
+                <div class="revenue-row">
+                  <span class="revenue-label">Revenue</span>
+                  <div class="revenue-bar bar-green" style="width: 55%"></div>
+                  <span class="revenue-val">$12,840</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3 class="step-title">Engage & Convert</h3>
+          <p class="step-desc">Watch subscribers engage in real time. Track clicks, conversions, and revenue with detailed analytics. Optimize with A/B testing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       TESTIMONIALS / SOCIAL PROOF
+  ============================================= -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-tag">Customer Stories</span>
+        <h2 class="section-title">Businesses Love PushEngage</h2>
+        <p class="section-subtitle">See why 75,000+ companies rely on PushEngage to grow their audience and revenue.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card testimonial-featured" data-animate="fade-up" data-delay="0">
+          <div class="testimonial-metric">
+            <span class="metric-value">312%</span>
+            <span class="metric-label">Increase in Click-Through Rate</span>
+          </div>
+          <blockquote class="testimonial-quote">
+            "PushEngage transformed how we re-engage our audience. The automated campaigns and smart segmentation drove a 312% increase in our click-through rates within the first quarter."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: #eef0ff;">JR</div>
+            <div class="author-info">
+              <strong>James Rodriguez</strong>
+              <span>Head of Growth, TechStartup Inc.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card" data-animate="fade-up" data-delay="100">
+          <div class="testimonial-metric">
+            <span class="metric-value">$48K</span>
+            <span class="metric-label">Recovered Revenue / Month</span>
+          </div>
+          <blockquote class="testimonial-quote">
+            "The cart abandonment notifications alone recovered $48K in revenue last month. Setup was incredibly simple — we were live in under 15 minutes."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: #fff5e0;">SM</div>
+            <div class="author-info">
+              <strong>Sarah Mitchell</strong>
+              <span>E-commerce Director, StyleHouse</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card" data-animate="fade-up" data-delay="200">
+          <div class="testimonial-metric">
+            <span class="metric-value">4.2x</span>
+            <span class="metric-label">More Engagement vs Email</span>
+          </div>
+          <blockquote class="testimonial-quote">
+            "We switched from email-only campaigns and saw 4.2x higher engagement rates with PushEngage. The real-time delivery and personalization are game-changers."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: #e8f9f1;">DK</div>
+            <div class="author-info">
+              <strong>David Kim</strong>
+              <span>VP of Marketing, MediaPulse</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results bar -->
+      <div class="results-bar" data-animate="fade-up">
+        <div class="result-item">
+          <span class="result-icon">🛒</span>
+          <div>
+            <strong>20% Cart Recovery</strong>
+            <span>Average abandoned cart recovery rate</span>
+          </div>
+        </div>
+        <div class="result-item">
+          <span class="result-icon">📈</span>
+          <div>
+            <strong>400% Higher Opens</strong>
+            <span>Compared to traditional email campaigns</span>
+          </div>
+        </div>
+        <div class="result-item">
+          <span class="result-icon">⚡</span>
+          <div>
+            <strong>10 Min Setup</strong>
+            <span>Go live with zero coding required</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PRICING SECTION
+  ============================================= -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-tag">Pricing</span>
+        <h2 class="section-title">Simple, Transparent Pricing</h2>
+        <p class="section-subtitle">Start free. Scale as you grow. No hidden fees. Cancel anytime.</p>
+      </div>
+
+      <!-- Billing Toggle -->
+      <div class="billing-toggle" data-animate="fade-up">
+        <span class="toggle-label" id="monthly-label">Monthly</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="billing-toggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+        <span class="toggle-label active" id="annual-label">
+          Annual
+          <span class="save-badge">Save up to 60%</span>
+        </span>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Free Plan -->
+        <div class="pricing-card" data-animate="fade-up" data-delay="0">
+          <div class="pricing-header">
+            <h3 class="plan-name">Free</h3>
+            <div class="plan-price">
+              <span class="price-amount">$0</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="plan-desc">Perfect for getting started with push notifications.</p>
+          </div>
+          <ul class="plan-features">
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Up to 200 subscribers</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 30 campaigns / month</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 1 website / app</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Web & mobile push</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Smart opt-in reminders</li>
+          </ul>
+          <a href="#" class="btn btn-outline btn-block">Get Started Free</a>
+        </div>
+
+        <!-- Business Plan -->
+        <div class="pricing-card" data-animate="fade-up" data-delay="100">
+          <div class="pricing-header">
+            <h3 class="plan-name">Business</h3>
+            <div class="plan-price">
+              <span class="price-amount" data-monthly="14" data-annual="8">$8</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="plan-desc">For growing businesses ready to scale engagement.</p>
+          </div>
+          <ul class="plan-features">
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Up to 50,000 subscribers</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Unlimited campaigns</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Audience segmentation</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Geo-targeting</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> RSS auto-push</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Rich notifications</li>
+          </ul>
+          <a href="#" class="btn btn-primary btn-block">Get Started</a>
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="pricing-card pricing-featured" data-animate="fade-up" data-delay="200">
+          <div class="pricing-badge">Best Value</div>
+          <div class="pricing-header">
+            <h3 class="plan-name">Premium</h3>
+            <div class="plan-price">
+              <span class="price-amount" data-monthly="29" data-annual="15">$15</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="plan-desc">The complete engagement toolkit for serious marketers.</p>
+          </div>
+          <ul class="plan-features">
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Up to 100,000 subscribers</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in Business</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> A/B testing</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Drip campaigns</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Goal tracking</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Timezone sending</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 2 websites / apps</li>
+          </ul>
+          <a href="#" class="btn btn-primary btn-block">Get Started</a>
+        </div>
+
+        <!-- Growth Plan -->
+        <div class="pricing-card" data-animate="fade-up" data-delay="300">
+          <div class="pricing-header">
+            <h3 class="plan-name">Growth</h3>
+            <div class="plan-price">
+              <span class="price-amount" data-monthly="60" data-annual="24">$24</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="plan-desc">Full automation power for high-growth ecommerce.</p>
+          </div>
+          <ul class="plan-features">
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Up to 250,000 subscribers</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in Premium</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> WooCommerce triggers</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Smart cart abandonment</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Price drop alerts</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Browse abandonment</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="#0f8a56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 3 websites / apps</li>
+          </ul>
+          <a href="#" class="btn btn-primary btn-block">Get Started</a>
+        </div>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="enterprise-bar" data-animate="fade-up">
+        <div class="enterprise-content">
+          <div>
+            <h3 class="enterprise-title">Enterprise</h3>
+            <p class="enterprise-desc">Need unlimited scalability, custom integrations, or a dedicated success manager? Let's build a plan tailored to your business.</p>
+          </div>
+          <a href="#" class="btn btn-outline btn-lg">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       INTEGRATIONS SECTION
+  ============================================= -->
+  <section class="integrations" id="integrations">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-tag">Integrations</span>
+        <h2 class="section-title">Works With Your Favorite Tools</h2>
+        <p class="section-subtitle">Seamlessly connect PushEngage with the platforms you already use. One-click setup, zero hassle.</p>
+      </div>
+      <div class="integrations-grid" data-animate="fade-up">
+        <div class="integration-card">
+          <div class="integration-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#21759b" opacity="0.1"/><text x="20" y="26" text-anchor="middle" fill="#21759b" font-weight="700" font-size="16">W</text></svg>
+          </div>
+          <span>WordPress</span>
+        </div>
+        <div class="integration-card">
+          <div class="integration-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#96588a" opacity="0.1"/><text x="20" y="26" text-anchor="middle" fill="#96588a" font-weight="700" font-size="14">Woo</text></svg>
+          </div>
+          <span>WooCommerce</span>
+        </div>
+        <div class="integration-card">
+          <div class="integration-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#95bf47" opacity="0.1"/><text x="20" y="26" text-anchor="middle" fill="#95bf47" font-weight="700" font-size="12">Shop</text></svg>
+          </div>
+          <span>Shopify</span>
+        </div>
+        <div class="integration-card">
+          <div class="integration-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ff6d00" opacity="0.1"/><text x="20" y="26" text-anchor="middle" fill="#ff6d00" font-weight="700" font-size="12">Hub</text></svg>
+          </div>
+          <span>HubSpot</span>
+        </div>
+        <div class="integration-card">
+          <div class="integration-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#25D366" opacity="0.1"/><text x="20" y="26" text-anchor="middle" fill="#25D366" font-weight="700" font-size="12">WA</text></svg>
+          </div>
+          <span>WhatsApp</span>
+        </div>
+        <div class="integration-card">
+          <div class="integration-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#0088cc" opacity="0.1"/><text x="20" y="26" text-anchor="middle" fill="#0088cc" font-weight="700" font-size="12">TG</text></svg>
+          </div>
+          <span>Telegram</span>
+        </div>
+        <div class="integration-card">
+          <div class="integration-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#4285f4" opacity="0.1"/><text x="20" y="26" text-anchor="middle" fill="#4285f4" font-weight="700" font-size="12">GA</text></svg>
+          </div>
+          <span>Google Analytics</span>
+        </div>
+        <div class="integration-card">
+          <div class="integration-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#635bff" opacity="0.1"/><text x="20" y="26" text-anchor="middle" fill="#635bff" font-weight="700" font-size="14">S</text></svg>
+          </div>
+          <span>Stripe</span>
+        </div>
+      </div>
+      <p class="integrations-more" data-animate="fade-up">And many more — including custom API integrations for any platform.</p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FAQ SECTION
+  ============================================= -->
+  <section class="faq" id="faq">
+    <div class="container container-narrow">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list" data-animate="fade-up">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>What are web push notifications?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Web push notifications are clickable messages sent directly to a user's browser or device — even when they're not on your website. Unlike email, they don't require a user's email address and achieve significantly higher open and click-through rates.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>How does the free plan work?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>The free plan gives you up to 200 subscribers and 30 campaigns per month with core push notification features. No credit card required. It's perfect for testing the platform and growing your initial subscriber base before upgrading.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Do I need coding skills to set up PushEngage?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Not at all. PushEngage offers one-click installation for WordPress, Shopify, and other popular platforms. For custom websites, it's a single JavaScript snippet. Most users are up and running in under 10 minutes.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>How is PushEngage different from email marketing?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Push notifications are delivered instantly to the user's device and don't end up in spam folders. They achieve up to 400% higher open rates compared to email. Users subscribe with one click (no form required), and messages appear even when the browser is closed.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Which browsers and devices are supported?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>PushEngage supports Chrome, Firefox, Safari, Edge, and Opera on both desktop and mobile devices. With our mobile app SDK, you can also send native push notifications to iOS and Android apps.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Can I recover abandoned carts with push notifications?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely. PushEngage offers automated cart abandonment campaigns for WooCommerce and Shopify stores. When a subscriber abandons their cart, a sequence of personalized reminders is automatically triggered to bring them back to complete the purchase.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Is PushEngage GDPR compliant?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. PushEngage is fully GDPR compliant. Push notifications are inherently permission-based — users must explicitly opt in. We also provide tools for managing consent, data deletion requests, and subscriber preferences.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Can I switch plans or cancel anytime?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. You can upgrade, downgrade, or cancel your plan at any time. There are no long-term contracts. When you cancel, you retain access through the end of your billing period.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FINAL CTA SECTION
+  ============================================= -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="cta-card" data-animate="fade-up">
+        <h2 class="cta-title">Ready to Bring Your Users Back?</h2>
+        <p class="cta-subtitle">Join 75,000+ businesses using PushEngage to drive engagement, recover revenue, and grow their audience — starting today.</p>
+        <div class="cta-actions">
+          <a href="#" class="btn btn-white btn-lg">
+            Get Started Free
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <p class="cta-note">Free forever plan available. No credit card required.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+  ============================================= -->
+</div>
+
+<script>
+/* ============================================
+   PUSHENGAGE LANDING PAGE — SCRIPTS
+   ============================================ */
+
+(function () {
+  'use strict';
+
+  // ---- Scroll Animations (IntersectionObserver) ----
+  function initScrollAnimations() {
+    const elements = document.querySelectorAll('[data-animate]');
+    if (!elements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const delay = parseInt(entry.target.dataset.delay || 0, 10);
+            setTimeout(() => {
+              entry.target.classList.add('is-visible');
+            }, delay);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+  }
+
+  // ---- Animated Counters ----
+  function initCounters() {
+    const counters = document.querySelectorAll('[data-count]');
+    if (!counters.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    counters.forEach((el) => observer.observe(el));
+  }
+
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.count, 10);
+    const duration = 2000;
+    const start = performance.now();
+
+    function easeOutExpo(t) {
+      return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    }
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const value = Math.round(easeOutExpo(progress) * target);
+
+      if (target >= 1000) {
+        el.textContent = value.toLocaleString();
+      } else {
+        el.textContent = value;
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  // ---- Header Scroll Effect ----
+  function initHeaderScroll() {
+    const header = document.getElementById('site-header');
+    if (!header) return;
+
+    let ticking = false;
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          if (window.scrollY > 20) {
+            header.classList.add('scrolled');
+          } else {
+            header.classList.remove('scrolled');
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // ---- Mobile Menu Toggle ----
+  function initMobileMenu() {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const nav = document.getElementById('main-nav');
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.classList.toggle('active');
+      toggle.setAttribute('aria-expanded', isOpen);
+      nav.classList.toggle('mobile-open');
+    });
+
+    // Close on nav link click
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        toggle.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('mobile-open');
+      });
+    });
+  }
+
+  // ---- FAQ Accordion ----
+  function initFAQ() {
+    const items = document.querySelectorAll('.faq-item');
+    if (!items.length) return;
+
+    items.forEach((item) => {
+      const btn = item.querySelector('.faq-question');
+      if (!btn) return;
+
+      btn.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+
+        // Close all
+        items.forEach((other) => {
+          other.classList.remove('active');
+          const otherBtn = other.querySelector('.faq-question');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        // Open clicked (if wasn't already open)
+        if (!isActive) {
+          item.classList.add('active');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
+  // ---- Pricing Toggle (Annual / Monthly) ----
+  function initPricingToggle() {
+    const toggle = document.getElementById('billing-toggle');
+    const monthlyLabel = document.getElementById('monthly-label');
+    const annualLabel = document.getElementById('annual-label');
+    if (!toggle) return;
+
+    function updatePrices() {
+      const isAnnual = toggle.checked;
+      const prices = document.querySelectorAll('.price-amount[data-monthly]');
+
+      prices.forEach((el) => {
+        const value = isAnnual ? el.dataset.annual : el.dataset.monthly;
+        el.textContent = '$' + value;
+      });
+
+      if (monthlyLabel && annualLabel) {
+        monthlyLabel.classList.toggle('active', !isAnnual);
+        annualLabel.classList.toggle('active', isAnnual);
+      }
+    }
+
+    toggle.addEventListener('change', updatePrices);
+    updatePrices();
+  }
+
+  // ---- Smooth scroll for anchor links ----
+  function initSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (!target) return;
+
+        e.preventDefault();
+        const headerOffset = 80;
+        const elementPosition = target.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth',
+        });
+      });
+    });
+  }
+
+  // ---- Initialize Everything ----
+  function init() {
+    initScrollAnimations();
+    initCounters();
+    initHeaderScroll();
+    initMobileMenu();
+    initFAQ();
+    initPricingToggle();
+    initSmoothScroll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+<!-- /wp:html -->
