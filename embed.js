@@ -250,7 +250,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
    ================================================================ */
 .hero {
   position: relative;
-  padding: calc(64px + 5rem) 0 var(--section-pad);
+  padding: 5rem 0 var(--section-pad);
   overflow: hidden;
   background: linear-gradient(165deg, rgba(var(--pe-blue-rgb), 0.04) 0%, var(--bg-root) 40%, var(--bg-root) 100%);
   transition: background-color 0.3s var(--ease);
@@ -1269,7 +1269,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   
   
 
-  .hero { padding-top: calc(64px + 3rem); }
+  .hero { padding-top: 3rem; }
   .hero-title { font-size: clamp(1.75rem, calc(1rem + 4vw), 3rem); overflow-wrap: break-word; word-wrap: break-word; }
   .hero-content { min-width: 0; }
   .hero-code { min-width: 0; max-width: 100%; overflow: hidden; }
